@@ -1,0 +1,233 @@
+/* style.css / style7.css */
+
+/* 1. body 배경색 설정 */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Pretendard', sans-serif;
+}
+
+/* 2. hero-section 배경 그라데이션 설정 */
+.hero-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* 힌트 색 조합 적용 */
+  color: #fff;
+  min-height: 500px;
+  padding: 3rem 0; /* 보이는 여백 보장 */
+}
+
+/* 3. 프로필 이미지 크기 설정 (150~200px) */
+.profile-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border: 5px solid #ffffff;  /* 4. 테두리 색상 */
+  box-shadow: 0 4px 20px rgba(0,0,0,.15);
+}
+
+/* 5. 카드 호버 효과 */
+.card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  height: 100%;
+}
+.card:hover {
+  transform: translateY(-5px);              /* 6 */
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);   /* 7 */
+}
+
+/* 8. 섹션 제목 스타일 */
+h2 {
+  color: #060607;     /* Bootstrap primary */
+  font-weight: 700;   /* 600~700 중 택1 */
+  position: relative;
+  display: inline-block;
+}
+
+/* 9. 제목 아래 장식선 */
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;        /* 추천값 */
+  height: 3px;        /* 추천값 */
+  background-color: #38313e;
+}
+
+/* 10. 버튼 커스텀 */
+.btn {
+  padding: 12px 30px; /* 추천값 */
+  font-size: 16px;    /* 추천값 */
+  border-radius: 25px;/* 추천값 */
+  text-decoration: none;
+  transition: transform .3s, box-shadow .3s;
+}
+.btn:hover {
+  transform: scale(1.05); /* 추천값 */
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+
+#skills {
+  background-color: #ac5959; /* 아주 연한 회색 */
+
+}
+
+.arrow-btn {
+  font-size: 50px;   /* 화살표 크기 */
+  line-height: 1;    /* 버튼 안에서 위아래 여백 맞추기 */
+}
+
+.card-textblue {
+    color: #0d6efd;
+}
+
+.card-textgreen {
+    color: rgb(44, 187, 44);
+}
+
+.card-textyellow {
+    color: rgb(215, 215, 81);
+}
+
+/* 처음엔 숨기기 */
+#about p {
+    opacity: 0;
+    transform: translateY(20px); /* 살짝 아래에서 올라오듯 */
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* 섹션에 마우스 올렸을 때 */
+#about:hover p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 순서대로 등장하는 지연 시간 */
+#about p:nth-child(1) {
+    transition-delay: 0.2s;
+}
+#about p:nth-child(2) {
+    transition-delay: 0.6s;
+}
+#about p:nth-child(3) {
+    transition-delay: 1s;
+}
+
+.oz {
+    color: red; /* 빨간색 */
+    position: relative;
+    font-weight: bold;
+}
+
+#contact h2 {
+    color: white;   /* 문의 제목을 흰색으로 */
+}
+
+.oz {
+  color: red; /* 기본 색상 */
+  font-weight: bold;
+  animation: sparkle 1.5s infinite;
+}
+
+.list-group-item {
+    background-color: #eeecf4; /* 연한 노랑 */
+}
+
+/* 처음에는 퍼센트 글자 안 보이게 */
+.progress-bar {
+    color: transparent;   /* 글자 숨기기 */
+    background-color: #fcf8f8; /* 기본 바는 연한 회색 */
+    transition: all 0.4s ease;
+}
+
+.progress-bar.htmlcss:hover {
+    background-color: #28a745; /* 초록 */
+    color: white;
+}
+
+.progress-bar.ai:hover {
+    background-color: #007bff; /* 파랑 */
+    color: white;
+}
+
+.progress-bar.project:hover {
+    background-color: #ffc107; /* 노랑 */
+    color: black; /* 가독성 위해 */
+}
+
+
+
+@keyframes sparkle {
+  0%, 100% {
+    color: red;
+    text-shadow: 0 0 5px red, 0 0 10px orange;
+  }
+  50% {
+    color: orange;
+    text-shadow: 0 0 10px yellow, 0 0 20px red;
+  }
+}
+
+
+.alert {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px #17a2b8;
+  }
+  to {
+    box-shadow: 0 0 20px #17a2b8;
+  }
+}
+
+/* 오즈 글자 위에 별 표시 */
+.oz::before {
+    content: "★";
+    position: absolute;
+    top: -15px;   /* 글자 위로 */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: gold;
+}
+
+@media (max-width: 991px) {
+    /* 1. 카드 레이아웃 조정 */
+    .col-md-4 {
+        margin-bottom: ___px;  /* 20px 추천 */
+    }
+
+    /* 2. 패딩 조정 */
+    section {
+        padding: ___px 0;  /* 40px 추천 */
+    }
+}
+
+/* 모바일 반응형 (768px 이하) */
+@media (max-width: 768px) {
+    /* 3. 모바일에서 프로필 이미지 크기 조정 */
+    .profile-img {
+        width: ___px;  /* 120px 추천 */
+        height: ___px;
+    }
+
+    /* 4. 모바일에서 제목 크기 조정 */
+    .display-4 {
+        font-size: ___rem;  /* 2rem 추천 */
+    }
+
+    /* 5. hero 섹션 높이 조정 */
+    .hero-section {
+        min-height: ___px;  /* 400px 추천 */
+        padding: ___px 0;  /* 30px 추천 */
+    }
+
+    /* 6. 네비게이션 간격 조정 */
+    .navbar-nav {
+        text-align: center;
+    }
+}
